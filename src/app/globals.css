@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b101e;
-  --foreground: #f8f5ec;
-  --zt-orange: #ff7a1a;
-  --zt-green: #3ccb5a;
-  --zt-pink: #ff3d7f;
-  --zt-sky: #7ccbff;
-  --zt-cream: #fff4dc;
-  --zt-navy: #1b2233;
-  --zt-mythic: #19e6c1;
+  --background: #f4f7f5;
+  --foreground: #0b0f0d;
+  --zt-green: #16a34a;
+  --zt-green-bright: #22c55e;
+  --zt-green-soft: #dcfce7;
+  --zt-black: #0b0f0d;
+  --zt-white: #ffffff;
 }
 
 @theme inline {
@@ -53,6 +51,118 @@ body {
   }
 }
 
+/* Gaya A (Fast): Staggered KPI Idle Sheen + Subtle Heartbeat (3.2s cycle) */
+@keyframes kpi-sheen-sweep {
+  0%,
+  46% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  58% {
+    opacity: 0.78;
+  }
+  88%,
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kpi-number-pulse {
+  0%,
+  46%,
+  100% {
+    transform: scale(1);
+  }
+  66% {
+    transform: scale(1.065);
+  }
+  84% {
+    transform: scale(1);
+  }
+}
+
+/* Thematic Core Loop Icon Idle Animations */
+@keyframes loop-target-idle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  65% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes loop-sparkle-idle {
+  0%,
+  100% {
+    transform: rotate(-10deg) scale(1);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.14);
+  }
+}
+
+@keyframes loop-train-idle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  40% {
+    transform: translateY(-7px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes loop-rebirth-idle {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Calm Ken Burns breathing for 3D Voxel Illustrations */
+@keyframes ken-burns-idle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* Phased gentle float for Core Loop icons */
+@keyframes float-idle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Soft green breathing aura for primary CTA */
+@keyframes cta-idle-glow {
+  0%,
+  100% {
+    box-shadow: 0 4px 0 #14532d, 0 10px 24px rgba(22, 163, 74, 0.25),
+      0 0 0 0 rgba(34, 197, 94, 0.35);
+  }
+  50% {
+    box-shadow: 0 4px 0 #14532d, 0 12px 28px rgba(22, 163, 74, 0.38),
+      0 0 0 9px rgba(34, 197, 94, 0);
+  }
+}
+
 .animate-shine {
   animation: shine 4s linear infinite;
 }
@@ -61,19 +171,121 @@ body {
   animation: gradient 6s linear infinite;
 }
 
-/* Tactile voxel button shadow matching Zoo Toss UI kit */
-.voxel-btn-orange {
-  background: linear-gradient(180deg, #ff8f36 0%, #ff7a1a 100%);
-  box-shadow: 0 4px 0 #c2560b, 0 10px 25px rgba(255, 122, 26, 0.35);
+.kpi-idle-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-idle-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: kpi-sheen-sweep 3.2s ease-in-out infinite;
+  animation-delay: var(--idle-delay, 0s);
+}
+
+.kpi-idle-num {
+  display: inline-block;
+  will-change: transform;
+  animation: kpi-number-pulse 3.2s ease-in-out infinite;
+  animation-delay: var(--idle-delay, 0s);
+}
+
+.loop-icon-target {
+  will-change: transform;
+  animation: loop-target-idle 2s ease-in-out infinite;
+}
+
+.loop-icon-sparkle {
+  will-change: transform;
+  animation: loop-sparkle-idle 2.2s ease-in-out infinite;
+}
+
+.loop-icon-train {
+  will-change: transform;
+  animation: loop-train-idle 1.7s ease-in-out infinite;
+}
+
+.loop-icon-rebirth {
+  will-change: transform;
+  animation: loop-rebirth-idle 5.5s linear infinite;
+}
+
+.ken-burns-idle {
+  will-change: transform;
+  animation: ken-burns-idle 14s ease-in-out infinite;
+}
+
+.float-idle {
+  will-change: transform;
+  animation: float-idle 4.4s ease-in-out infinite;
+  animation-delay: var(--idle-delay, 0s);
+}
+
+/* Tactile Green Primary CTA */
+.bento-btn-green {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 4px 0 #14532d, 0 10px 24px rgba(22, 163, 74, 0.25);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.voxel-btn-orange:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 #c2560b, 0 14px 30px rgba(255, 122, 26, 0.45);
+.bento-btn-green-idle {
+  animation: cta-idle-glow 3.4s ease-in-out infinite;
 }
 
-.voxel-btn-orange:active {
+.bento-btn-green:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #14532d, 0 14px 28px rgba(22, 163, 74, 0.35);
+}
+
+.bento-btn-green:active {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 #c2560b, 0 6px 14px rgba(255, 122, 26, 0.3);
+  box-shadow: 0 2px 0 #14532d, 0 6px 12px rgba(22, 163, 74, 0.2);
+}
+
+/* Tactile Black Complementary CTA */
+.bento-btn-black {
+  background: #0b0f0d;
+  box-shadow: 0 4px 0 #16a34a;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bento-btn-black:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #22c55e;
+}
+
+.bento-btn-black:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #16a34a;
+}
+
+/* Crisp Bento Tile Base */
+.bento-tile {
+  background: #ffffff;
+  border: 1.5px solid #e2ebe5;
+  border-radius: 1.75rem;
+  box-shadow: 0 2px 12px rgba(11, 15, 13, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-idle-card::after,
+  .kpi-idle-num,
+  .ken-burns-idle,
+  .float-idle,
+  .loop-icon-target,
+  .loop-icon-sparkle,
+  .loop-icon-train,
+  .loop-icon-rebirth,
+  .bento-btn-green-idle {
+    animation: none !important;
+  }
 }

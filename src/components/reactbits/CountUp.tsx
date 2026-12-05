@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useInView, useMotionValue, useSpring } from "motion/react";
 
 interface CountUpProps {
@@ -14,6 +14,27 @@ interface CountUpProps {
   separator?: string;
   suffix?: string;
   prefix?: string;
+  decimals?: number;
+  replayOnHover?: boolean;
+  idleRepeatMs?: number;
+}
+
+function formatNumber(
+  value: number,
+  decimals: number,
+  separator: string,
+  prefix: string,
+  suffix: string
+) {
+  const fixed = decimals > 0 ? value : Math.round(value);
+  const formatted = Intl.NumberFormat("en-US", {
+    useGrouping: !!separator,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(fixed);
+  return `${prefix}${
+    separator ? formatted.replace(/,/g, separator) : formatted
+  }${suffix}`;
 }
 
 export default function CountUp({
@@ -21,15 +42,20 @@ export default function CountUp({
   from = 0,
   direction = "up",
   delay = 0,
-  duration = 1.6,
+  duration = 1.4,
   className = "",
   startWhen = true,
   separator = ",",
   suffix = "",
   prefix = "",
+  decimals = 0,
+  replayOnHover = false,
+  idleRepeatMs,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(direction === "down" ? to : from);
+  const initialVal = direction === "down" ? to : from;
+  const motionValue = useMotionValue(initialVal);
+  const replayingRef = useRef(false);
 
   const damping = 20 + 40 * (1 / duration);
   const stiffness = 100 * (1 / duration);
@@ -39,40 +65,75 @@ export default function CountUp({
     stiffness,
   });
 
-  const isInView = useInView(ref, { once: true, margin: "0px" });
+  const hasEntered = useInView(ref, { once: true, margin: "0px" });
+  const isVisible = useInView(ref, { margin: "0px" });
 
   useEffect(() => {
-    if (ref.current) {
-      ref.current.textContent = `${prefix}${
-        direction === "down" ? to : from
-      }${suffix}`;
-    }
-  }, [from, to, direction, prefix, suffix]);
-
-  useEffect(() => {
-    if (isInView && startWhen) {
+    if (hasEntered && startWhen) {
       const timeoutId = setTimeout(() => {
         motionValue.set(direction === "down" ? from : to);
       }, delay * 1000);
       return () => clearTimeout(timeoutId);
     }
-  }, [isInView, startWhen, motionValue, direction, from, to, delay]);
+  }, [hasEntered, startWhen, motionValue, direction, from, to, delay]);
+
+  // Viewport-aware idle periodic count-up (e.g., for USDC Shop prices)
+  useEffect(() => {
+    if (!idleRepeatMs || !hasEntered || !isVisible || !startWhen) return;
+    const interval = setInterval(() => {
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+      const resetVal = direction === "down" ? to : from;
+      motionValue.jump(resetVal);
+      requestAnimationFrame(() => {
+        motionValue.set(direction === "down" ? from : to);
+      });
+    }, idleRepeatMs);
+    return () => clearInterval(interval);
+  }, [idleRepeatMs, hasEntered, isVisible, startWhen, direction, to, from, motionValue]);
 
   useEffect(() => {
     const unsubscribe = springValue.on("change", (latest) => {
       if (ref.current) {
-        const formattedNumber = Intl.NumberFormat("en-US", {
-          useGrouping: !!separator,
-          maximumFractionDigits: 0,
-        }).format(Math.round(latest));
-        ref.current.textContent = `${prefix}${
-          separator ? formattedNumber.replace(/,/g, separator) : formattedNumber
-        }${suffix}`;
+        ref.current.textContent = formatNumber(
+          latest,
+          decimals,
+          separator,
+          prefix,
+          suffix
+        );
       }
     });
 
     return () => unsubscribe();
-  }, [springValue, separator, prefix, suffix]);
+  }, [springValue, decimals, separator, prefix, suffix]);
 
-  return <span className={className} ref={ref} />;
+  const handleMouseEnter = useCallback(() => {
+    if (!replayOnHover || !hasEntered || replayingRef.current) return;
+    replayingRef.current = true;
+    const dipStart =
+      direction === "down"
+        ? to
+        : decimals > 0
+          ? 0
+          : Math.floor(to * 0.45);
+    motionValue.jump(dipStart);
+    requestAnimationFrame(() => {
+      motionValue.set(direction === "down" ? from : to);
+      setTimeout(() => {
+        replayingRef.current = false;
+      }, 900);
+    });
+  }, [replayOnHover, hasEntered, direction, to, from, decimals, motionValue]);
+
+  return (
+    <span
+      ref={ref}
+      onMouseEnter={handleMouseEnter}
+      className={`tabular-nums ${className}`}
+    >
+      {formatNumber(initialVal, decimals, separator, prefix, suffix)}
+    </span>
+  );
 }

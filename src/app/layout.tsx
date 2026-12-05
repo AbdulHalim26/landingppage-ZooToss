@@ -32,11 +32,11 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Zoo Toss — Stakeholder & Investor Pitch | 3D Voxel Web3 Casual Game",
+  title: "Zoo Toss — Play like Roblox. Pay in Stablecoin.",
   description:
-    "Instant-play 3D voxel throw-and-collect browser game with 9 biomes, 68+ procedural animals, guest-first Supabase cloud save, and live USDC on-chain monetization on Base.",
+    "Play like Roblox. Pay in Stablecoin. Instant 3D voxel throw-and-collect browser game with 9 biomes, 68+ voxel animals, and live Circle USDC on Base.",
   openGraph: {
-    title: "Zoo Toss — 3D Voxel Throw-and-Collect Web3 Game",
+    title: "Zoo Toss — Play like Roblox. Pay in Stablecoin.",
     description:
       "9 Biomes · 68+ Voxel Animals · Live Base Sepolia USDC Shop · Zero-Friction Browser 3D.",
     type: "website",
@@ -51,9 +51,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${fredoka.variable} ${luckiest.variable} ${jetbrains.variable} dark h-full antialiased`}
+      className={`${jakarta.variable} ${fredoka.variable} ${luckiest.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0B101E] text-[#F8F5EC] selection:bg-[#FF7A1A]/30 selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#F4F7F5] text-[#0B0F0D] selection:bg-[#22C55E]/25 selection:text-[#0B0F0D]">
         {children}
       </body>
     </html>

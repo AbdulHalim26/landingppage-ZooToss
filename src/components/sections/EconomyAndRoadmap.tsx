@@ -1,15 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { CSSProperties } from "react";
 import { ArrowRight, ExternalLink, Gamepad2, GitBranch } from "lucide-react";
 import DecryptedText from "@/components/reactbits/DecryptedText";
+import CountUp from "@/components/reactbits/CountUp";
 import Magnet from "@/components/reactbits/Magnet";
+import BentoReveal from "@/components/motion/BentoReveal";
 import { ZOOTOSS_LINKS } from "@/data/zootoss";
 
 const COMPACT_ROADMAP = [
   {
     phase: "Now · v0.18.2",
-    accent: "text-[#3CCB5A]",
+    isLive: true,
+    tileClass: "bg-[#16A34A] text-white border-[#15803D]",
+    titleClass: "text-white",
+    itemClass: "text-green-100",
     items: [
       "9 biomes & 68+ voxel species live",
       "Guest cloud save + SIWE wallet sync",
@@ -18,7 +23,10 @@ const COMPACT_ROADMAP = [
   },
   {
     phase: "Next · Mainnet",
-    accent: "text-[#FFC21A]",
+    isLive: false,
+    tileClass: "bg-white text-[#0B0F0D] border-[#DCE6DF]",
+    titleClass: "text-[#16A34A]",
+    itemClass: "text-neutral-600",
     items: [
       "Base Mainnet real USDC settlement",
       "v3 expansion to 100+ animals",
@@ -27,7 +35,10 @@ const COMPACT_ROADMAP = [
   },
   {
     phase: "Scale · Ecosystem",
-    accent: "text-[#19E6C1]",
+    isLive: false,
+    tileClass: "bg-[#0B0F0D] text-white border-[#0B0F0D]",
+    titleClass: "text-[#4ADE80]",
+    itemClass: "text-neutral-300",
     items: [
       "v4 roster & Zookeeper cosmetics",
       "P2P rare pet trading in USDC",
@@ -39,160 +50,169 @@ const COMPACT_ROADMAP = [
 export default function EconomyAndRoadmap() {
   return (
     <>
-      {/* SLIDE 6: LIVE BASE USDC MONETIZATION — VISUAL + HOOK + CTA */}
-      <section
-        id="economy"
-        className="border-y border-white/10 bg-[#0D1324] py-24"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Left Hook + Clean Pricing + CTAs */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.1] text-[#FFF4DC] sm:text-5xl">
+      {/* BENTO SECTION 4: LIVE BASE USDC MONETIZATION */}
+      <section id="economy" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="grid gap-4 lg:grid-cols-12">
+          {/* Left Hook + Contract + CTAs Bento Tile */}
+          <BentoReveal
+            direction="left"
+            className="bento-tile flex flex-col justify-between p-8 lg:col-span-6"
+          >
+            <div>
+              <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.08] text-[#0B0F0D] sm:text-5xl">
                 Real Stablecoin Revenue.{" "}
-                <span className="text-[#7CCBFF]">Live on Base.</span>
+                <span className="text-[#16A34A]">Live on Base.</span>
               </h2>
-
-              <p className="mt-4 text-base leading-relaxed text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-neutral-600">
                 Players buy boosts directly in Circle USDC through our deployed
-                smart contract—transparent, instant, and ready for Mainnet.
+                smart contract—transparent, instant, and Mainnet-ready.
               </p>
 
-              {/* Clean 2-Item Price List */}
-              <div className="mt-8 space-y-4 border-y border-white/10 py-6">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <div className="text-base font-bold text-[#FFF4DC]">
-                      Power Boost
-                    </div>
-                    <div className="text-xs text-slate-400">
-                      +25% Current Throw Power
-                    </div>
-                  </div>
-                  <div className="font-mono text-lg font-bold text-[#3CCB5A]">
-                    $0.10 USDC
-                  </div>
-                </div>
-
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <div className="text-base font-bold text-[#FFF4DC]">
-                      Legendary Bait
-                    </div>
-                    <div className="text-xs text-slate-400">
-                      Targets Mythic &amp; Giant Bosses
-                    </div>
-                  </div>
-                  <div className="font-mono text-lg font-bold text-[#FFC21A]">
-                    $0.50 USDC
-                  </div>
-                </div>
-              </div>
-
-              {/* Contract Reference */}
-              <div className="mt-5 font-mono text-xs text-slate-400">
+              <div className="mt-6 rounded-2xl border border-[#DCE6DF] bg-[#F4F7F5] px-4 py-3 font-mono text-xs text-neutral-600">
                 Contract:{" "}
                 <DecryptedText
                   text={ZOOTOSS_LINKS.shopContract}
-                  className="break-all text-slate-200"
+                  className="break-all font-semibold text-[#0B0F0D]"
                 />
               </div>
-
-              {/* Dual CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Magnet padding={35} magnetStrength={4}>
-                  <a
-                    href={ZOOTOSS_LINKS.liveDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="voxel-btn-orange inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white"
-                  >
-                    Open Live USDC Shop
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                </Magnet>
-
-                <a
-                  href={ZOOTOSS_LINKS.basescanShop}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7CCBFF] hover:underline"
-                >
-                  Verify on Basescan
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </div>
             </div>
 
-            {/* Right 3D Voxel Shop Illustration */}
-            <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#121828] shadow-2xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/visual-usdc-shop.jpg"
-                  alt="Zoo Toss Base USDC Voxel Shop Vault"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B101E]/60 via-transparent to-transparent" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SLIDE 7: ROADMAP & FINAL CTA — VISUAL PORTAL + HOOK + CTA */}
-      <section id="roadmap" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Visual Portal Illustration */}
-          <div className="lg:col-span-5">
-            <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#121828] shadow-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/visual-roadmap-portal.jpg"
-                alt="Zoo Toss Cosmic Expansion Portal to Base Mainnet"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B101E]/60 via-transparent to-transparent" />
-            </div>
-            <div className="mt-4 font-mono text-xs text-slate-400">
-              Engineered with Three.js · Supabase · Base L2 · Circle USDC
-            </div>
-          </div>
-
-          {/* Right Hook + 3-Column Timeline */}
-          <div className="lg:col-span-7">
-            <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.1] text-[#FFF4DC] sm:text-5xl">
-              18 Releases Shipped.{" "}
-              <span className="text-[#19E6C1]">Base Mainnet Next.</span>
-            </h2>
-
-            <div className="mt-9 grid gap-8 sm:grid-cols-3">
-              {COMPACT_ROADMAP.map((r) => (
-                <div key={r.phase}>
-                  <h3
-                    className={`font-[family-name:var(--font-fredoka)] text-lg font-bold ${r.accent}`}
-                  >
-                    {r.phase}
-                  </h3>
-                  <ul className="mt-3 space-y-2.5 text-sm text-slate-300">
-                    {r.items.map((item) => (
-                      <li key={item} className="leading-snug">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {/* Final Action Row */}
-            <div className="mt-10 flex flex-wrap items-center gap-5 border-t border-white/10 pt-8">
-              <Magnet padding={35} magnetStrength={4}>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Magnet padding={30} magnetStrength={4}>
                 <a
                   href={ZOOTOSS_LINKS.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="voxel-btn-orange inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-bold text-white"
+                  className="bento-btn-green inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white"
+                >
+                  Open Live USDC Shop
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </Magnet>
+
+              <a
+                href={ZOOTOSS_LINKS.basescanShop}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B0F0D] hover:text-[#16A34A]"
+              >
+                Verify on Basescan
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          </BentoReveal>
+
+          {/* Right Visual Illustration Bento Tile with Slow Ken Burns Idle */}
+          <BentoReveal
+            direction="right"
+            delay={0.08}
+            className="group relative overflow-hidden rounded-[2rem] border border-[#DCE6DF] bg-[#0B0F0D] shadow-sm lg:col-span-6"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/visual-usdc-shop.jpg"
+              alt="Zoo Toss Base USDC Voxel Shop Vault"
+              className="ken-burns-idle h-full min-h-[280px] w-full object-cover"
+            />
+          </BentoReveal>
+
+          {/* 2 SKU Bento Tiles with Subtle Periodic Sheen */}
+          <BentoReveal delay={0.1} className="lg:col-span-6">
+            <div
+              style={{ "--idle-delay": "0.5s" } as CSSProperties}
+              className="kpi-idle-card bento-tile flex items-center justify-between p-6"
+            >
+              <div>
+                <div className="font-[family-name:var(--font-fredoka)] text-xl font-bold text-[#0B0F0D]">
+                  Power Boost
+                </div>
+                <div className="text-xs text-neutral-500">
+                  +25% Current Throw Power
+                </div>
+              </div>
+              <div className="font-mono text-2xl font-bold text-[#16A34A]">
+                <CountUp
+                  to={0.1}
+                  decimals={2}
+                  prefix="$"
+                  suffix=" USDC"
+                  duration={1.1}
+                  idleRepeatMs={4200}
+                  replayOnHover={true}
+                />
+              </div>
+            </div>
+          </BentoReveal>
+
+          <BentoReveal delay={0.18} className="lg:col-span-6">
+            <div
+              style={{ "--idle-delay": "3.2s" } as CSSProperties}
+              className="kpi-idle-card flex items-center justify-between rounded-3xl border border-[#0B0F0D] bg-[#0B0F0D] p-6 text-white"
+            >
+              <div>
+                <div className="font-[family-name:var(--font-fredoka)] text-xl font-bold text-white">
+                  Legendary Bait
+                </div>
+                <div className="text-xs text-neutral-400">
+                  Targets Mythic &amp; Giant Bosses
+                </div>
+              </div>
+              <div className="font-mono text-2xl font-bold text-[#4ADE80]">
+                <CountUp
+                  to={0.5}
+                  decimals={2}
+                  prefix="$"
+                  suffix=" USDC"
+                  delay={0.2}
+                  duration={1.1}
+                  idleRepeatMs={4200}
+                  replayOnHover={true}
+                />
+              </div>
+            </div>
+          </BentoReveal>
+        </div>
+      </section>
+
+      {/* BENTO SECTION 5: ROADMAP & FINAL CTA */}
+      <section id="roadmap" className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
+        <div className="grid gap-4 lg:grid-cols-12">
+          {/* Left Visual Portal Tile with Slow Ken Burns Idle */}
+          <BentoReveal
+            direction="left"
+            className="group relative overflow-hidden rounded-[2rem] border border-[#DCE6DF] bg-[#0B0F0D] shadow-sm lg:col-span-5"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/visual-roadmap-portal.jpg"
+              alt="Zoo Toss Cosmic Expansion Portal to Base Mainnet"
+              className="ken-burns-idle h-full min-h-[260px] w-full object-cover"
+            />
+          </BentoReveal>
+
+          {/* Right Hook + Final CTA Bento Tile */}
+          <BentoReveal
+            direction="right"
+            delay={0.08}
+            className="bento-tile flex flex-col justify-between p-8 lg:col-span-7"
+          >
+            <div>
+              <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.08] text-[#0B0F0D] sm:text-5xl">
+                18 Releases Shipped.{" "}
+                <span className="text-[#16A34A]">Base Mainnet Next.</span>
+              </h2>
+              <p className="mt-3 font-mono text-xs text-neutral-500">
+                Three.js · Supabase · Base L2 · Circle USDC
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Magnet padding={30} magnetStrength={4}>
+                <a
+                  href={ZOOTOSS_LINKS.liveDemo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bento-btn-green bento-btn-green-idle inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-bold text-white"
                 >
                   <Gamepad2 className="h-5 w-5" />
                   Play Zoo Toss Live
@@ -203,20 +223,47 @@ export default function EconomyAndRoadmap() {
                 href={ZOOTOSS_LINKS.referenceRepo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-slate-200 transition hover:text-[#FFF4DC]"
+                className="bento-btn-black inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white"
               >
-                <GitBranch className="h-4 w-4 text-[#3CCB5A]" />
-                Inspect Source on GitHub
-                <ArrowRight className="h-4 w-4" />
+                <GitBranch className="h-4 w-4 text-[#4ADE80]" />
+                GitHub Source
               </a>
             </div>
-          </div>
+          </BentoReveal>
+
+          {/* 3-Phase Roadmap Bento Row (Green, White, Black) */}
+          {COMPACT_ROADMAP.map((r, idx) => (
+            <BentoReveal key={r.phase} delay={idx * 0.09} className="lg:col-span-4">
+              <div
+                className={`h-full rounded-3xl border p-7 shadow-sm transition-transform duration-200 hover:-translate-y-1 ${r.tileClass}`}
+              >
+                <h3
+                  className={`flex items-center gap-2.5 font-[family-name:var(--font-fredoka)] text-xl font-bold ${r.titleClass}`}
+                >
+                  {r.isLive && (
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
+                    </span>
+                  )}
+                  {r.phase}
+                </h3>
+                <ul className={`mt-4 space-y-2.5 text-sm ${r.itemClass}`}>
+                  {r.items.map((item) => (
+                    <li key={item} className="leading-snug">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </BentoReveal>
+          ))}
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#080C17] py-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 text-xs text-slate-500 sm:px-6">
-          <span className="font-[family-name:var(--font-luckiest)] text-sm text-[#FFF4DC]">
+      <footer className="border-t border-[#DCE6DF] bg-white py-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 text-xs text-neutral-500 sm:px-6">
+          <span className="font-[family-name:var(--font-luckiest)] text-sm text-[#0B0F0D]">
             ZOO TOSS
           </span>
           <span>Next.js · React Bits · {ZOOTOSS_LINKS.version}</span>
