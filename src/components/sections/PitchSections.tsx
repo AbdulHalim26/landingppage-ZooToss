@@ -355,7 +355,7 @@ export default function PitchSections() {
 
             <div
               ref={tabsRef}
-              className="no-scrollbar relative mt-5 flex gap-5 overflow-x-auto border-b border-[#DCE6DF] pb-3 sm:mt-6 sm:gap-6"
+              className="no-scrollbar relative mt-5 flex w-full min-w-0 gap-5 overflow-x-auto border-b border-[#DCE6DF] pb-3 sm:mt-6 sm:gap-6"
             >
               {BIOMES.map((biome, index) => {
                 const isSelected = index === biomeIndex;
