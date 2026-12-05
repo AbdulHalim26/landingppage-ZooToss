@@ -71,21 +71,30 @@ const RARITY_DOT: Record<string, string> = {
 };
 
 const ANIMAL_STEP_MS = 2000;
+const STEPS_PER_BIOME = 3;
+const TOTAL_CYCLE_STEPS = BIOMES.length * STEPS_PER_BIOME;
+const MANUAL_PAUSE_TICKS = 3; // 3 × 2s = 6s pause after manual click
 
 function getFeaturedIndices(length: number): number[] {
-  if (length <= 3) return Array.from({ length }, (_, i) => i);
+  if (length <= STEPS_PER_BIOME) return Array.from({ length }, (_, i) => i);
   return [0, Math.floor(length / 2), length - 1];
 }
 
 export default function PitchSections() {
-  const [biomeIndex, setBiomeIndex] = useState<number>(0);
-  const [featuredSlot, setFeaturedSlot] = useState<number>(0);
+  // Single clean cycle counter: Lobby -> Farm -> Jungle -> Toxic -> ... -> Galaxy -> Lobby
+  const [cycleStep, setCycleStep] = useState<number>(0);
   const [manualAnimalName, setManualAnimalName] = useState<string | null>(null);
-  const [isBiomesHovered, setIsBiomesHovered] = useState<boolean>(false);
+  const [isCardHovered, setIsCardHovered] = useState<boolean>(false);
 
   const biomesRef = useRef<HTMLElement>(null);
-  const isBiomesInView = useInView(biomesRef, { margin: "0px" });
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const skipTicksRef = useRef<number>(0);
 
+  const isBiomesInView = useInView(biomesRef, { amount: "some" });
+
+  const biomeIndex = Math.floor(cycleStep / STEPS_PER_BIOME) % BIOMES.length;
+  const featuredSlot = cycleStep % STEPS_PER_BIOME;
   const activeBiome = BIOMES[biomeIndex] ?? BIOMES[0];
   const featuredIndices = getFeaturedIndices(activeBiome.animals.length);
   const autoAnimalIndex =
@@ -96,8 +105,9 @@ export default function PitchSections() {
       ? activeBiome.animals.find((a) => a.name === manualAnimalName)
       : null) ?? activeBiome.animals[autoAnimalIndex];
 
+  // Auto-cycle every 2s across animals & biomes while visible; only pauses while hovering the HoloCard or briefly after manual click
   useEffect(() => {
-    if (!isBiomesInView || isBiomesHovered) return;
+    if (!isBiomesInView || isCardHovered) return;
 
     const timer = setInterval(() => {
       if (
@@ -106,27 +116,35 @@ export default function PitchSections() {
       ) {
         return;
       }
+      if (skipTicksRef.current > 0) {
+        skipTicksRef.current -= 1;
+        return;
+      }
       setManualAnimalName(null);
-      setFeaturedSlot((prevSlot) => {
-        const nextSlot = prevSlot + 1;
-        if (nextSlot >= 3) {
-          setBiomeIndex((prevBiome) => (prevBiome + 1) % BIOMES.length);
-          return 0;
-        }
-        return nextSlot;
-      });
+      setCycleStep((prev) => (prev + 1) % TOTAL_CYCLE_STEPS);
     }, ANIMAL_STEP_MS);
 
     return () => clearInterval(timer);
-  }, [isBiomesInView, isBiomesHovered]);
+  }, [isBiomesInView, isCardHovered]);
+
+  // Keep active biome tab centered horizontally on mobile without affecting vertical scroll
+  useEffect(() => {
+    const container = tabsRef.current;
+    const btn = tabButtonRefs.current[biomeIndex];
+    if (!container || !btn) return;
+    const targetLeft =
+      btn.offsetLeft - container.clientWidth / 2 + btn.clientWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }, [biomeIndex]);
 
   const handleSelectBiome = (index: number) => {
-    setBiomeIndex(index);
-    setFeaturedSlot(0);
+    skipTicksRef.current = MANUAL_PAUSE_TICKS;
+    setCycleStep(index * STEPS_PER_BIOME);
     setManualAnimalName(null);
   };
 
   const handleSelectAnimal = (name: string) => {
+    skipTicksRef.current = MANUAL_PAUSE_TICKS;
     setManualAnimalName(name);
   };
 
@@ -314,8 +332,6 @@ export default function PitchSections() {
       <section
         id="biomes"
         ref={biomesRef}
-        onMouseEnter={() => setIsBiomesHovered(true)}
-        onMouseLeave={() => setIsBiomesHovered(false)}
         className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10"
       >
         <div className="grid gap-3.5 sm:gap-4 lg:grid-cols-12">
@@ -337,12 +353,18 @@ export default function PitchSections() {
               </a>
             </div>
 
-            <div className="no-scrollbar mt-5 flex gap-5 overflow-x-auto border-b border-[#DCE6DF] pb-3 sm:mt-6 sm:gap-6">
+            <div
+              ref={tabsRef}
+              className="no-scrollbar relative mt-5 flex gap-5 overflow-x-auto border-b border-[#DCE6DF] pb-3 sm:mt-6 sm:gap-6"
+            >
               {BIOMES.map((biome, index) => {
                 const isSelected = index === biomeIndex;
                 return (
                   <button
                     key={biome.id}
+                    ref={(el) => {
+                      tabButtonRefs.current[index] = el;
+                    }}
                     type="button"
                     onClick={() => handleSelectBiome(index)}
                     className={`relative cursor-pointer shrink-0 pb-2 text-sm font-bold transition ${
@@ -355,13 +377,13 @@ export default function PitchSections() {
                     {isSelected && (
                       <span className="absolute -bottom-[13px] left-0 right-0 h-[2.5px] overflow-hidden bg-[#DCE6DF]">
                         <motion.span
-                          key={`${biome.id}-${isBiomesHovered ? "paused" : "run"}`}
+                          key={`${biome.id}-${isCardHovered ? "paused" : "run"}`}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{
-                            duration: isBiomesHovered
+                            duration: isCardHovered
                               ? 0.2
-                              : (ANIMAL_STEP_MS * 3) / 1000,
+                              : (ANIMAL_STEP_MS * STEPS_PER_BIOME) / 1000,
                             ease: "linear",
                           }}
                           style={{ transformOrigin: "left" }}
@@ -380,7 +402,13 @@ export default function PitchSections() {
             direction="left"
             className="flex flex-col items-center justify-center rounded-3xl border border-[#0B0F0D] bg-[#0B0F0D] p-6 shadow-md sm:rounded-[2rem] sm:p-8 lg:col-span-5"
           >
-            <div className="flex w-full max-w-[260px] justify-center sm:max-w-[305px]">
+            <div
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setIsCardHovered(true);
+              }}
+              onPointerLeave={() => setIsCardHovered(false)}
+              className="flex w-full max-w-[260px] justify-center sm:max-w-[305px]"
+            >
               <HoloCard
                 image={liveVoxelCardImage}
                 backImage="/images/card-back-zootoss.jpg"
