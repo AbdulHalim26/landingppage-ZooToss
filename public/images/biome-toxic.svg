@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c6d4d8"/>
+      <stop offset="35%" stop-color="#4e5d6c"/>
+      <stop offset="65%" stop-color="#9be8b8"/>
+      <stop offset="100%" stop-color="#2c3742"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19132b"/>
+      <stop offset="55%" stop-color="#2c2340"/>
+      <stop offset="100%" stop-color="#1c152e"/>
+    </linearGradient>
+    <radialGradient id="slimeGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#8cff3a" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#58b824" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2c2340" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slimePool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b7ff5e"/>
+      <stop offset="100%" stop-color="#58cc1f"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Metallic Trading Card Border -->
+  <rect width="900" height="1200" rx="34" fill="url(#frameGrad)"/>
+  <rect x="28" y="28" width="844" height="1144" rx="22" fill="#141024"/>
+  <rect x="36" y="36" width="828" height="1128" rx="18" fill="url(#skyGrad)"/>
+
+  <!-- Atmospheric Toxic Glow & Spores -->
+  <rect x="36" y="36" width="828" height="1128" rx="18" fill="url(#slimeGlow)"/>
+  <g fill="#8cff3a" opacity="0.65" filter="url(#glow)">
+    <rect x="145" y="210" width="14" height="14"/>
+    <rect x="710" y="180" width="18" height="18"/>
+    <rect x="640" y="310" width="12" height="12"/>
+    <rect x="220" y="350" width="10" height="10"/>
+    <rect x="760" y="420" width="14" height="14"/>
+    <rect x="120" y="470" width="12" height="12"/>
+  </g>
+
+  <!-- Voxel Dead Trees (Background) -->
+  <g opacity="0.85">
+    <rect x="115" y="420" width="38" height="290" fill="#473759"/>
+    <rect x="153" y="420" width="18" height="290" fill="#322542"/>
+    <rect x="85" y="470" width="40" height="26" fill="#5b4a6b"/>
+    <rect x="150" y="510" width="54" height="24" fill="#473759"/>
+    <rect x="720" y="380" width="44" height="330" fill="#473759"/>
+    <rect x="764" y="380" width="20" height="330" fill="#322542"/>
+    <rect x="670" y="460" width="55" height="26" fill="#5b4a6b"/>
+  </g>
+
+  <!-- Isometric Voxel Ground Island -->
+  <polygon points="450,650 845,840 450,1040 55,840" fill="#3a2f4f"/>
+  <polygon points="55,840 450,1040 450,1135 55,935" fill="#261d38"/>
+  <polygon points="845,840 450,1040 450,1135 845,935" fill="#1b1429"/>
+
+  <!-- Glowing Radioactive Slime Pools -->
+  <polygon points="450,740 675,850 450,960 225,850" fill="url(#slimePool)" filter="url(#glow)"/>
+  <polygon points="450,765 625,850 450,935 275,850" fill="#c7ff73" opacity="0.7"/>
+  <!-- Slime Bubbles -->
+  <rect x="290" y="835" width="26" height="26" fill="#d9ff9c"/>
+  <rect x="575" y="865" width="22" height="22" fill="#d9ff9c"/>
+  <rect x="460" y="905" width="18" height="18" fill="#8cff3a"/>
+
+  <!-- GIANT VOXEL BAT BEAR (Centerpiece Boss) -->
+  <g transform="translate(0,-18)">
+    <!-- Left Bat Wing -->
+    <polygon points="150,410 330,495 330,635 190,575" fill="#582c8f"/>
+    <polygon points="150,410 330,495 315,525 165,450" fill="#8b5cf6"/>
+    <!-- Right Bat Wing -->
+    <polygon points="750,410 570,495 570,635 710,575" fill="#462075"/>
+    <polygon points="750,410 570,495 585,525 735,450" fill="#7c3aed"/>
+
+    <!-- Bear Legs -->
+    <rect x="355" y="720" width="68" height="110" fill="#6d28d9"/>
+    <rect x="423" y="720" width="22" height="110" fill="#4c1d95"/>
+    <rect x="475" y="720" width="68" height="110" fill="#6d28d9"/>
+    <rect x="543" y="720" width="22" height="110" fill="#4c1d95"/>
+
+    <!-- Bear Torso -->
+    <rect x="330" y="510" width="210" height="225" fill="#7c3aed"/>
+    <rect x="540" y="510" width="46" height="225" fill="#5b21b6"/>
+    <polygon points="330,510 376,482 586,482 540,510" fill="#a855f7"/>
+    <!-- Glowing Toxic Belly Core -->
+    <rect x="378" y="560" width="114" height="125" fill="#8cff3a" filter="url(#glow)"/>
+    <rect x="396" y="578" width="78" height="88" fill="#d9ff9c"/>
+
+    <!-- Bear Arms -->
+    <rect x="268" y="535" width="62" height="150" fill="#6d28d9"/>
+    <rect x="586" y="535" width="62" height="150" fill="#4c1d95"/>
+
+    <!-- Bear Head -->
+    <rect x="352" y="340" width="176" height="165" fill="#8b5cf6"/>
+    <rect x="528" y="340" width="38" height="165" fill="#5b21b6"/>
+    <polygon points="352,340 390,315 566,315 528,340" fill="#c084fc"/>
+    <!-- Bat Ears -->
+    <rect x="352" y="278" width="44" height="62" fill="#7c3aed"/>
+    <rect x="364" y="294" width="20" height="36" fill="#8cff3a"/>
+    <rect x="484" y="278" width="44" height="62" fill="#6d28d9"/>
+    <rect x="496" y="294" width="20" height="36" fill="#8cff3a"/>
+    <!-- Glowing Eyes & Snout -->
+    <rect x="382" y="395" width="32" height="24" fill="#8cff3a" filter="url(#glow)"/>
+    <rect x="466" y="395" width="32" height="24" fill="#8cff3a" filter="url(#glow)"/>
+    <rect x="414" y="438" width="52" height="36" fill="#4c1d95"/>
+    <rect x="428" y="446" width="24" height="14" fill="#1b1429"/>
+  </g>
+
+  <!-- CUTE VOXEL SLIME FROG (Foreground Right) -->
+  <g transform="translate(575,780)">
+    <rect x="0" y="24" width="110" height="78" fill="#22c55e"/>
+    <rect x="110" y="24" width="28" height="78" fill="#15803d"/>
+    <polygon points="0,24 28,6 138,6 110,24" fill="#8cff3a"/>
+    <!-- Frog Eyes -->
+    <rect x="14" y="-12" width="30" height="32" fill="#8cff3a"/>
+    <rect x="22" y="-4" width="14" height="16" fill="#1b2233"/>
+    <rect x="66" y="-12" width="30" height="32" fill="#8cff3a"/>
+    <rect x="74" y="-4" width="14" height="16" fill="#1b2233"/>
+    <!-- Smile -->
+    <rect x="34" y="54" width="42" height="10" fill="#14532d"/>
+  </g>
+
+  <!-- Subtle Inner Frame Accent -->
+  <rect x="36" y="36" width="828" height="1128" rx="18" fill="none" stroke="#8cff3a" stroke-opacity="0.35" stroke-width="4"/>
+</svg>

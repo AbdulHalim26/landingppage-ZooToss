@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b101e;
+  --foreground: #f8f5ec;
+  --zt-orange: #ff7a1a;
+  --zt-green: #3ccb5a;
+  --zt-pink: #ff3d7f;
+  --zt-sky: #7ccbff;
+  --zt-cream: #fff4dc;
+  --zt-navy: #1b2233;
+  --zt-mythic: #19e6c1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-fredoka);
+  --font-arcade: var(--font-luckiest);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-shine {
+  animation: shine 4s linear infinite;
+}
+
+.animate-gradient {
+  animation: gradient 6s linear infinite;
+}
+
+/* Tactile voxel button shadow matching Zoo Toss UI kit */
+.voxel-btn-orange {
+  background: linear-gradient(180deg, #ff8f36 0%, #ff7a1a 100%);
+  box-shadow: 0 4px 0 #c2560b, 0 10px 25px rgba(255, 122, 26, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.voxel-btn-orange:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #c2560b, 0 14px 30px rgba(255, 122, 26, 0.45);
+}
+
+.voxel-btn-orange:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c2560b, 0 6px 14px rgba(255, 122, 26, 0.3);
+}
