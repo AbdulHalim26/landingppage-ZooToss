@@ -19,7 +19,7 @@ export default function Home() {
         ring={true}
         className="min-h-screen"
       >
-        <div className="min-h-screen flex flex-col bg-[#F4F7F5] text-[#0B0F0D]">
+        <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F4F7F5] text-[#0B0F0D]">
           <Navbar />
           <main className="flex-1">
             <HeroSection />

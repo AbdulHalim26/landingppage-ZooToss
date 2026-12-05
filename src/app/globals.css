@@ -272,8 +272,24 @@ body {
 .bento-tile {
   background: #ffffff;
   border: 1.5px solid #e2ebe5;
-  border-radius: 1.75rem;
+  border-radius: 1.5rem;
   box-shadow: 0 2px 12px rgba(11, 15, 13, 0.04);
+}
+
+@media (min-width: 640px) {
+  .bento-tile {
+    border-radius: 1.75rem;
+  }
+}
+
+/* Hide horizontal scrollbar on swipeable biome tabs while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

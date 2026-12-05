@@ -78,7 +78,6 @@ function getFeaturedIndices(length: number): number[] {
 }
 
 export default function PitchSections() {
-  // Start at Lobby (index 0) and auto-cycle Lobby -> Farm -> Jungle -> Toxic -> ... -> Galaxy -> Lobby
   const [biomeIndex, setBiomeIndex] = useState<number>(0);
   const [featuredSlot, setFeaturedSlot] = useState<number>(0);
   const [manualAnimalName, setManualAnimalName] = useState<string | null>(null);
@@ -97,7 +96,6 @@ export default function PitchSections() {
       ? activeBiome.animals.find((a) => a.name === manualAnimalName)
       : null) ?? activeBiome.animals[autoAnimalIndex];
 
-  // Viewport-aware auto-cycle across animals (every 2s) and biomes (every 3 featured animals = 6s)
   useEffect(() => {
     if (!isBiomesInView || isBiomesHovered) return;
 
@@ -132,7 +130,6 @@ export default function PitchSections() {
     setManualAnimalName(name);
   };
 
-  // Render exact in-game 3D voxel model on the client (SSR hydration safe)
   const [liveVoxelCardImage, setLiveVoxelCardImage] = useState<string>(
     activeBiome.cardImage
   );
@@ -157,18 +154,18 @@ export default function PitchSections() {
   return (
     <>
       {/* BENTO SECTION 1: THESIS — VISUAL + HOOK + LARGE ILLUSTRATED ICONS */}
-      <section id="thesis" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-4 lg:grid-cols-12">
+      <section id="thesis" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="grid gap-3.5 sm:gap-4 lg:grid-cols-12">
           {/* Visual Bento Tile with Slow Ken Burns Idle */}
           <BentoReveal
             direction="left"
-            className="group relative overflow-hidden rounded-[2rem] border border-[#DCE6DF] bg-[#0B0F0D] shadow-sm lg:col-span-7"
+            className="group relative overflow-hidden rounded-3xl border border-[#DCE6DF] bg-[#0B0F0D] shadow-sm sm:rounded-[2rem] lg:col-span-7"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/visual-gameplay-throw.jpg"
               alt="Zoo Toss 3D Voxel Zookeeper launching food across floating islands"
-              className="ken-burns-idle h-full min-h-[300px] w-full object-cover"
+              className="ken-burns-idle aspect-[16/10] w-full object-cover lg:h-full lg:min-h-[300px]"
             />
           </BentoReveal>
 
@@ -176,28 +173,28 @@ export default function PitchSections() {
           <BentoReveal
             direction="right"
             delay={0.08}
-            className="bento-tile flex flex-col justify-between p-8 lg:col-span-5"
+            className="bento-tile flex flex-col justify-between p-6 sm:p-8 lg:col-span-5"
           >
             <div>
-              <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.08] text-[#0B0F0D]">
+              <h2 className="font-[family-name:var(--font-fredoka)] text-3xl font-bold leading-[1.08] text-[#0B0F0D] sm:text-4xl">
                 Play in 3 Seconds.
                 <br />
                 <span className="text-[#16A34A]">No Wallet Wall.</span>
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:mt-4">
                 Most Web3 games lose 80% of players to downloads and popups. Zoo
                 Toss opens straight into 3D voxel play—and settles revenue in
                 Circle USDC on Base.
               </p>
             </div>
 
-            <div className="mt-8">
-              <Magnet padding={30} magnetStrength={4}>
+            <div className="mt-6 sm:mt-8">
+              <Magnet padding={30} magnetStrength={4} wrapperClassName="w-full sm:w-auto">
                 <a
                   href={ZOOTOSS_LINKS.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bento-btn-green inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white"
+                  className="bento-btn-green inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white sm:w-auto"
                 >
                   Try Your First Throw Live
                   <ArrowRight className="h-4 w-4" />
@@ -209,21 +206,21 @@ export default function PitchSections() {
           {/* 2 Complementary Sub-Bento Tiles with Large Illustrated Icons */}
           <BentoReveal
             delay={0.1}
-            className="relative overflow-hidden rounded-3xl border border-[#15803D] bg-[#16A34A] p-7 text-white lg:col-span-6"
+            className="relative overflow-hidden rounded-3xl border border-[#15803D] bg-[#16A34A] p-5 text-white sm:p-7 lg:col-span-6"
           >
             <Zap
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 -right-6 h-36 w-36 text-white/10"
+              className="pointer-events-none absolute -bottom-6 -right-6 h-28 w-28 text-white/10 sm:h-36 sm:w-36"
             />
-            <div className="relative z-10 flex items-center gap-5">
-              <div className="float-idle flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white shadow-inner backdrop-blur-sm">
-                <Zap className="h-9 w-9" />
+            <div className="relative z-10 flex items-center gap-4 sm:gap-5">
+              <div className="float-idle flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white shadow-inner backdrop-blur-sm sm:h-16 sm:w-16">
+                <Zap className="h-7 w-7 sm:h-9 sm:w-9" />
               </div>
               <div>
-                <div className="font-[family-name:var(--font-fredoka)] text-2xl font-bold">
+                <div className="font-[family-name:var(--font-fredoka)] text-xl font-bold sm:text-2xl">
                   Zero Friction Entry
                 </div>
-                <p className="mt-1 text-sm text-green-100">
+                <p className="mt-1 text-xs leading-relaxed text-green-100 sm:text-sm">
                   Instant browser 3D with automatic guest cloud save on your
                   very first throw.
                 </p>
@@ -233,24 +230,24 @@ export default function PitchSections() {
 
           <BentoReveal
             delay={0.18}
-            className="relative overflow-hidden rounded-3xl border border-[#0B0F0D] bg-[#0B0F0D] p-7 text-white lg:col-span-6"
+            className="relative overflow-hidden rounded-3xl border border-[#0B0F0D] bg-[#0B0F0D] p-5 text-white sm:p-7 lg:col-span-6"
           >
             <Coins
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 -right-6 h-36 w-36 text-[#4ADE80]/10"
+              className="pointer-events-none absolute -bottom-6 -right-6 h-28 w-28 text-[#4ADE80]/10 sm:h-36 sm:w-36"
             />
-            <div className="relative z-10 flex items-center gap-5">
+            <div className="relative z-10 flex items-center gap-4 sm:gap-5">
               <div
                 style={{ animationDelay: "1.2s" }}
-                className="float-idle flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#22C55E]/20 text-[#4ADE80] shadow-inner"
+                className="float-idle flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#22C55E]/20 text-[#4ADE80] shadow-inner sm:h-16 sm:w-16"
               >
-                <Coins className="h-9 w-9" />
+                <Coins className="h-7 w-7 sm:h-9 sm:w-9" />
               </div>
               <div>
-                <div className="font-[family-name:var(--font-fredoka)] text-2xl font-bold text-[#4ADE80]">
+                <div className="font-[family-name:var(--font-fredoka)] text-xl font-bold text-[#4ADE80] sm:text-2xl">
                   Real Stablecoin Rails
                 </div>
-                <p className="mt-1 text-sm text-neutral-300">
+                <p className="mt-1 text-xs leading-relaxed text-neutral-300 sm:text-sm">
                   No speculative token needed—in-app items settle directly in
                   Circle USDC on Base.
                 </p>
@@ -261,11 +258,11 @@ export default function PitchSections() {
       </section>
 
       {/* BENTO SECTION 2: CORE LOOP — 4 BENTO TILES WITH THEMATIC ICON IDLE ANIMATIONS */}
-      <section id="gameplay" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-4 lg:grid-cols-12">
+      <section id="gameplay" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12">
           {/* Header Bento Tile */}
-          <BentoReveal className="bento-tile flex flex-col justify-between gap-4 p-8 md:flex-row md:items-end lg:col-span-12">
-            <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.08] text-[#0B0F0D]">
+          <BentoReveal className="bento-tile flex flex-col justify-between gap-3 p-6 sm:col-span-2 sm:p-8 md:flex-row md:items-end lg:col-span-12">
+            <h2 className="font-[family-name:var(--font-fredoka)] text-3xl font-bold leading-[1.08] text-[#0B0F0D] sm:text-4xl md:text-5xl">
               Throw Farther. Catch Rarer.{" "}
               <span className="text-[#16A34A]">Earn Forever.</span>
             </h2>
@@ -288,7 +285,7 @@ export default function PitchSections() {
                 className="lg:col-span-3"
               >
                 <div
-                  className={`h-full rounded-3xl border p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1 ${item.tileClass}`}
+                  className={`h-full rounded-3xl border p-5 shadow-sm transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${item.tileClass}`}
                 >
                   <div className="flex items-center justify-between">
                     <div
@@ -300,10 +297,10 @@ export default function PitchSections() {
                       {item.num}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-[family-name:var(--font-fredoka)] text-2xl font-bold">
+                  <h3 className="mt-4 font-[family-name:var(--font-fredoka)] text-xl font-bold sm:mt-5 sm:text-2xl">
                     {item.title}
                   </h3>
-                  <p className={`mt-2 text-sm leading-relaxed ${item.lineClass}`}>
+                  <p className={`mt-1.5 text-sm leading-relaxed sm:mt-2 ${item.lineClass}`}>
                     {item.line}
                   </p>
                 </div>
@@ -319,13 +316,13 @@ export default function PitchSections() {
         ref={biomesRef}
         onMouseEnter={() => setIsBiomesHovered(true)}
         onMouseLeave={() => setIsBiomesHovered(false)}
-        className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+        className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10"
       >
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid gap-3.5 sm:gap-4 lg:grid-cols-12">
           {/* Header + Clean Auto-Cycling Biome Tabs Tile */}
-          <BentoReveal className="bento-tile p-7 lg:col-span-12">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <h2 className="font-[family-name:var(--font-fredoka)] text-4xl font-bold leading-[1.08] text-[#0B0F0D] sm:text-5xl">
+          <BentoReveal className="bento-tile p-5 sm:p-7 lg:col-span-12">
+            <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+              <h2 className="font-[family-name:var(--font-fredoka)] text-3xl font-bold leading-[1.08] text-[#0B0F0D] sm:text-4xl md:text-5xl">
                 9 Worlds.{" "}
                 <span className="text-[#16A34A]">68+ Voxel Beasts.</span>
               </h2>
@@ -340,7 +337,7 @@ export default function PitchSections() {
               </a>
             </div>
 
-            <div className="mt-6 flex gap-6 overflow-x-auto border-b border-[#DCE6DF] pb-3">
+            <div className="no-scrollbar mt-5 flex gap-5 overflow-x-auto border-b border-[#DCE6DF] pb-3 sm:mt-6 sm:gap-6">
               {BIOMES.map((biome, index) => {
                 const isSelected = index === biomeIndex;
                 return (
@@ -360,9 +357,7 @@ export default function PitchSections() {
                         <motion.span
                           key={`${biome.id}-${isBiomesHovered ? "paused" : "run"}`}
                           initial={{ scaleX: 0 }}
-                          animate={{
-                            scaleX: isBiomesHovered ? 1 : 1,
-                          }}
+                          animate={{ scaleX: 1 }}
                           transition={{
                             duration: isBiomesHovered
                               ? 0.2
@@ -383,33 +378,35 @@ export default function PitchSections() {
           {/* Left Bento Tile (Black Contrast Stage for Glowing HoloCard) */}
           <BentoReveal
             direction="left"
-            className="flex flex-col items-center justify-center rounded-[2rem] border border-[#0B0F0D] bg-[#0B0F0D] p-8 shadow-md lg:col-span-5"
+            className="flex flex-col items-center justify-center rounded-3xl border border-[#0B0F0D] bg-[#0B0F0D] p-6 shadow-md sm:rounded-[2rem] sm:p-8 lg:col-span-5"
           >
-            <HoloCard
-              image={liveVoxelCardImage}
-              backImage="/images/card-back-zootoss.jpg"
-              alt={`${activeAnimal.name} — ${activeBiome.name} Biome 3D Voxel Model`}
-              preset={activeBiome.holoPreset}
-              foilColor={activeBiome.accentColor}
-              intensity={0.78}
-              edgeSparkle={0.85}
-              frame={4}
-              glare={0.5}
-              width={305}
-              radius={20}
-            />
+            <div className="flex w-full max-w-[260px] justify-center sm:max-w-[305px]">
+              <HoloCard
+                image={liveVoxelCardImage}
+                backImage="/images/card-back-zootoss.jpg"
+                alt={`${activeAnimal.name} — ${activeBiome.name} Biome 3D Voxel Model`}
+                preset={activeBiome.holoPreset}
+                foilColor={activeBiome.accentColor}
+                intensity={0.78}
+                edgeSparkle={0.85}
+                frame={4}
+                glare={0.5}
+                width={305}
+                radius={20}
+              />
+            </div>
             <motion.div
               key={activeAnimal.name}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
-              className="mt-5 text-center"
+              className="mt-4 text-center sm:mt-5"
             >
-              <div className="font-[family-name:var(--font-fredoka)] text-xl font-bold text-white">
+              <div className="font-[family-name:var(--font-fredoka)] text-lg font-bold text-white sm:text-xl">
                 {activeAnimal.name}
               </div>
               <p className="mt-0.5 font-mono text-[11px] text-neutral-400">
-                In-game 3D voxel model · Hover to pause · Click to flip
+                In-game 3D voxel model · Tap card to flip
               </p>
             </motion.div>
           </BentoReveal>
@@ -418,7 +415,7 @@ export default function PitchSections() {
           <BentoReveal
             direction="right"
             delay={0.08}
-            className="bento-tile flex flex-col justify-between p-8 lg:col-span-7"
+            className="bento-tile flex flex-col justify-between p-6 sm:p-8 lg:col-span-7"
           >
             <motion.div
               key={activeBiome.id}
@@ -430,7 +427,7 @@ export default function PitchSections() {
                 {activeBiome.range} · Bait: {activeBiome.foods.basic} →{" "}
                 {activeBiome.foods.enhanced}
               </div>
-              <h3 className="mt-2 font-[family-name:var(--font-fredoka)] text-4xl font-bold text-[#0B0F0D]">
+              <h3 className="mt-2 font-[family-name:var(--font-fredoka)] text-3xl font-bold text-[#0B0F0D] sm:text-4xl">
                 {activeBiome.name}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">
@@ -438,7 +435,7 @@ export default function PitchSections() {
               </p>
 
               {/* Clickable Roster */}
-              <div className="mt-7 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <div className="mt-6 grid gap-x-6 gap-y-2 sm:mt-7 sm:grid-cols-2">
                 {activeBiome.animals.map((animal) => {
                   const isSelected = animal.name === activeAnimal.name;
                   return (
@@ -446,7 +443,7 @@ export default function PitchSections() {
                       key={animal.name}
                       type="button"
                       onClick={() => handleSelectAnimal(animal.name)}
-                      className={`cursor-pointer flex items-center justify-between border-b pb-2.5 pt-1 text-left transition ${
+                      className={`cursor-pointer flex min-h-[42px] items-center justify-between border-b pb-2 pt-1 text-left transition ${
                         isSelected
                           ? "border-[#16A34A]"
                           : "border-[#E2EBE5] hover:border-neutral-400"
@@ -459,7 +456,7 @@ export default function PitchSections() {
                       >
                         {animal.name}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-neutral-500">
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: RARITY_DOT[animal.rarity] }}
@@ -472,13 +469,13 @@ export default function PitchSections() {
               </div>
             </motion.div>
 
-            <div className="mt-8">
-              <Magnet padding={30} magnetStrength={4}>
+            <div className="mt-7 sm:mt-8">
+              <Magnet padding={30} magnetStrength={4} wrapperClassName="w-full sm:w-auto">
                 <a
                   href={ZOOTOSS_LINKS.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bento-btn-green inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white"
+                  className="bento-btn-green inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white sm:w-auto sm:py-3"
                 >
                   <Gamepad2 className="h-4 w-4" />
                   Play in {activeBiome.name}
