@@ -1,18 +1,8 @@
 import type { Metadata } from "next";
-import {
-  Fredoka,
-  JetBrains_Mono,
-  Luckiest_Guy,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Fredoka, Luckiest_Guy } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
+// Font art direction: Luckiest Guy (judul/tombol) + Fredoka (teks)
 const fredoka = Fredoka({
   variable: "--font-fredoka",
   subsets: ["latin"],
@@ -23,12 +13,6 @@ const luckiest = Luckiest_Guy({
   variable: "--font-luckiest",
   subsets: ["latin"],
   weight: ["400"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -51,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${fredoka.variable} ${luckiest.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${fredoka.variable} ${luckiest.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F4F7F5] text-[#0B0F0D] selection:bg-[#22C55E]/25 selection:text-[#0B0F0D]">
+      <body>
         {children}
       </body>
     </html>

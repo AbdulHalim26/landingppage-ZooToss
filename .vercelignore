@@ -1,0 +1,23 @@
+# File yang tidak diupload saat deploy Vercel (tetap ada di laptop / repo).
+# Aset landing v1/v2 yang tidak dipakai halaman v3 (page.tsx → components/v2):
+public/video/demo.mp4
+public/video/hero-desktop.mp4
+public/video/hero-mobile.mp4
+public/images/hero-desktop-poster.jpg
+public/images/hero-mobile-poster.jpg
+public/images/hero-voxel-bg.jpg
+public/images/card-*.jpg
+public/images/visual-*.jpg
+public/images/biome-*.jpg
+public/images/biome-toxic.svg
+public/file.svg
+public/globe.svg
+public/next.svg
+public/vercel.svg
+public/window.svg
+# lokal saja
+.claude
+.next
+.next-build
+.env*
+.vercel
