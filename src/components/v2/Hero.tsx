@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="hero-content">
         <h1 className="hero-title">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero-logo" src="/images/logo-zootoss.webp" alt="Zoo Toss" width={1100} height={992} />
+          <img className="hero-logo" src="/images/logo-zootoss-720.webp" alt="Zoo Toss" width={720} height={649} fetchPriority="high" />
         </h1>
         <p className="hero-motto">
           Play like Roblox. Pay in <span className="hero-motto-gold">Stablecoin.</span>

@@ -1006,3 +1006,38 @@ section[id] {
   .hero-clouds .c2 { transform: translateX(70vw); }
   .hero-clouds .c3 { transform: translateX(40vw); }
 }
+
+/* ---------------------------------------------------------------- muat gambar halus */
+/* FadeImg: gambar baru tampil setelah selesai dimuat (hewan hero, latar biome, potret hewan) */
+.fade-img {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.fade-img.is-loaded {
+  opacity: 1;
+}
+
+/* selama potret belum siap: tanda "?" siluet (gaya Index di game untuk hewan yang belum didapat) */
+.animal-portrait::before {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 400 clamp(40px, 4vw, 64px) / 1 var(--zt-font-title);
+  color: #3a4256;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+
+.animal-portrait:has(.is-loaded)::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-img,
+  .animal-portrait::before {
+    transition: none;
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { BIOMES } from "@/data/biomes-v3";
+import FadeImg from "./FadeImg";
 
 // Section 3 — Animals & Biome (v3). 1 layar = 1 section: judul + tab biome (pill ikon + nama) di area bersih;
 // di bawahnya panel ber-frame dengan latar lingkungan biome (render tanpa hewan, diredupkan) dan kartu index
@@ -15,8 +16,28 @@ const RARITY_COLOR = {
   Mythic: "#19e6c1",
 } as const;
 
+// Muat gambar di belakang layar (masuk cache browser) supaya ganti tab langsung tampil.
+const warmed = new Set<string>();
+function warm(src: string) {
+  if (warmed.has(src)) return;
+  warmed.add(src);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = src;
+}
+const envSrc = (id: string) =>
+  `/images/biome-env/${id}-${window.matchMedia("(orientation: portrait)").matches ? "mobile" : "desktop"}.webp`;
+function warmBiome(i: number) {
+  const b = BIOMES[i];
+  warm(envSrc(b.id));
+  b.animals.forEach((a) => warm(`/images/animals/${a.id}.webp`));
+}
+
 export default function AnimalsBiomes() {
   const [active, setActive] = useState(0);
+  // latar biome yang sudah pernah dibuka (hanya ini yang dipasang; awalnya cuma biome aktif)
+  const [seen, setSeen] = useState<number[]>([0]);
+  const section = useRef<HTMLElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const track = useRef<HTMLUListElement>(null);
@@ -32,9 +53,43 @@ export default function AnimalsBiomes() {
       : null;
     if (next === null) return;
     e.preventDefault();
-    setActive(next);
+    select(next);
     tabs.current[next]?.focus();
   };
+
+  const select = (i: number) => {
+    setActive(i);
+    setSeen((s) => (s.includes(i) ? s : [...s, i]));
+  };
+
+  // saat section mendekat layar: muat semua biome & potret pelan-pelan di waktu senggang browser
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    let cancelled = false;
+    const idle = (fn: () => void) =>
+      typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        warmBiome(0);
+        let i = 1;
+        const next = () => {
+          if (cancelled || i >= BIOMES.length) return;
+          warmBiome(i++);
+          idle(next);
+        };
+        idle(next);
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+  }, []);
 
   // status ujung carousel → tombol panah nonaktif di ujung
   const updateEdge = useCallback(() => {
@@ -65,7 +120,7 @@ export default function AnimalsBiomes() {
   const biome = BIOMES[active];
 
   return (
-    <section id="animals" className="animals" aria-labelledby="animals-title">
+    <section ref={section} id="animals" className="animals" aria-labelledby="animals-title">
       <div className="animals-head">
         <h2 id="animals-title" className="zt-section-title" data-reveal="pop">Catch them all across 9 biomes</h2>
         <div className="biomes-tabs" data-reveal="rise" role="tablist" aria-label="Biomes" onKeyDown={onKey}>
@@ -80,7 +135,9 @@ export default function AnimalsBiomes() {
               aria-controls="biome-panel"
               tabIndex={i === active ? 0 : -1}
               className="biome-tab"
-              onClick={() => setActive(i)}
+              onClick={() => select(i)}
+              onPointerEnter={() => warmBiome(i)}
+              onFocus={() => warmBiome(i)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/biomes/${b.id}-thumb.webp`} alt="" width={240} height={150} loading="lazy" decoding="async" />
@@ -98,12 +155,15 @@ export default function AnimalsBiomes() {
         data-reveal="rise"
         style={{ "--biome-accent": biome.accent } as CSSProperties}
       >
-        {BIOMES.map((b, i) => (
-          <picture key={b.id} className="animals-stage-bg" data-active={i === active}>
-            <source media="(orientation: portrait)" srcSet={`/images/biome-env/${b.id}-mobile.webp`} />
-            <img src={`/images/biome-env/${b.id}-desktop.webp`} alt="" loading="lazy" decoding="async" />
-          </picture>
-        ))}
+        {seen.map((i) => {
+          const b = BIOMES[i];
+          return (
+            <picture key={b.id} className="animals-stage-bg" data-active={i === active}>
+              <source media="(orientation: portrait)" srcSet={`/images/biome-env/${b.id}-mobile.webp`} />
+              <FadeImg src={`/images/biome-env/${b.id}-desktop.webp`} decoding="async" />
+            </picture>
+          );
+        })}
 
         <button type="button" className="animals-arrow is-prev" aria-label="Previous animals" disabled={edge.start} onClick={() => slide(-1)}>
           <span aria-hidden="true">‹</span>
@@ -123,8 +183,7 @@ export default function AnimalsBiomes() {
               style={{ "--rarity": RARITY_COLOR[a.rarity], "--i": i } as CSSProperties}
             >
               <div className="animal-portrait">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/animals/${a.id}.webp`} alt="" width={320} height={320} loading="lazy" decoding="async" />
+                <FadeImg src={`/images/animals/${a.id}.webp`} width={320} height={320} loading="lazy" decoding="async" />
               </div>
               <div className="animal-info">
                 <h3>{a.name}</h3>

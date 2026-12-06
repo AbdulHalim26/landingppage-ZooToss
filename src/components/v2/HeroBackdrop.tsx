@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import FadeImg from "./FadeImg";
 
 // Hero v3: background panorama (render dunia game asli, art-direction/tools/landing-render shot hero3-*).
 // Pilihan AD: desktop = "Lintasan ke semua biome", HP (portrait) = "Courtyard + lintasan".
@@ -59,24 +60,26 @@ export default function HeroBackdrop() {
             <img className="hero-scene-base" src={s.base} alt="" decoding="async" fetchPriority={s.key === "desktop" ? "high" : "auto"} />
           </picture>
           {s.actors.map((a) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={a.id}
-              className={`hero-actor${a.still ? " is-still" : ""}`}
-              src={`/images/hero3/actors/${a.id}.webp`}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              style={
-                {
-                  left: `${(a.x / s.w) * 100}%`,
-                  top: `${(a.y / s.h) * 100}%`,
-                  width: `${(a.w / s.w) * 100}%`,
-                  "--dur": `${a.dur ?? 2}s`,
-                  "--delay": `${a.delay ?? 0}s`,
-                } as CSSProperties
-              }
-            />
+            // <picture> + GIF kosong untuk orientasi lain: layer scene yang tersembunyi tidak diunduh,
+            // dan React tidak memasang preload <head> untuk gambar di dalam <picture>
+            <picture key={a.id}>
+              <source media={`(orientation: ${s.hideOn})`} srcSet={BLANK} />
+              <FadeImg
+                className={`hero-actor${a.still ? " is-still" : ""}`}
+                src={`/images/hero3/actors/${a.id}.webp`}
+                decoding="async"
+                fetchPriority={s.key === "desktop" ? "high" : "auto"}
+                style={
+                  {
+                    left: `${(a.x / s.w) * 100}%`,
+                    top: `${(a.y / s.h) * 100}%`,
+                    width: `${(a.w / s.w) * 100}%`,
+                    "--dur": `${a.dur ?? 2}s`,
+                    "--delay": `${a.delay ?? 0}s`,
+                  } as CSSProperties
+                }
+              />
+            </picture>
           ))}
         </div>
       ))}

@@ -9,7 +9,7 @@ export default function Navbar() {
       <nav aria-label="Utama" className="nav-inner">
         <a href="#top" className="nav-logo" aria-label="Zoo Toss — ke atas">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-zootoss.webp" alt="" width={1100} height={992} />
+          <img src="/images/logo-zootoss-128.webp" alt="" width={128} height={115} />
         </a>
         <ul className="nav-links">
           <li><a href="#gameplay">Gameplay</a></li>
