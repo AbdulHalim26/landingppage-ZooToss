@@ -6,7 +6,8 @@ import { playPop, playThrow } from "@/lib/sfx";
 // Lapisan interaksi landing (tanpa markup sendiri):
 // - reveal saat scroll: elemen [data-reveal] diberi .is-in ketika masuk layar (animasinya di CSS)
 // - parallax: [data-parallax] digeser pelan sesuai posisinya terhadap tengah layar (--py, kekuatan = --depth)
-// - klik di area kosong = lempar makanan voxel dari game (memantul lalu hilang) + suara lempar
+// - klik di area kosong = lempar makanan voxel dari game (memantul lalu hilang) + suara lempar;
+//   saat mendarat dikirim event "zt-food-land" (dipakai barisan hewan big footer untuk makan)
 // - suara "pop" di tombol / tab / link
 // Semua gerak dimatikan kalau pengguna memilih prefers-reduced-motion.
 const FOODS = ["carrot", "apple", "meat", "burger", "sushi", "candy-cane", "star-cake", "golden-carrot", "magma-roll", "frost-crystal"];
@@ -93,6 +94,12 @@ export default function MotionLayer() {
         if (py > ground && vy > 0) {
           py = ground;
           bounces++;
+          // pendaratan pertama: kabari yang berminat (hewan di big footer bisa "memakannya")
+          if (bounces === 1) {
+            window.dispatchEvent(new CustomEvent("zt-food-land", {
+              detail: { x: px, y: py, eat: () => { rest = Math.max(rest, 0.8); vx = 0; } },
+            }));
+          }
           vy = bounces < 3 ? -vy * 0.42 : 0;
           vx *= 0.6;
         }

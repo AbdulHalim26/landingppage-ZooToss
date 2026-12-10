@@ -1041,3 +1041,724 @@ section[id] {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- Panduan: Connect Wallet & Mint NFT */
+/* link navbar/footer mendarat tepat di awal section (section sudah memberi ruang navbar sendiri) */
+#wallet,
+#mint,
+#play {
+  scroll-margin-top: 0;
+}
+
+/* 1 layar = 1 section (desktop): judul + lead, lalu kartu langkah bernomor berisi tangkapan UI game asli */
+.guide {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: var(--nav-clear) 24px clamp(40px, 6vh, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(28px, 4.5vh, 52px);
+  color: var(--zt-ink);
+}
+
+.guide-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.6vh, 16px);
+  text-align: center;
+}
+
+.guide-lead,
+.footer-lead {
+  margin: 0;
+  font: 600 clamp(16px, 1.2vw, 20px) / 1.4 var(--zt-font-ui);
+  color: rgb(27 34 51 / 0.78);
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  width: 100%;
+  max-width: calc(var(--cols, 3) * 330px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--zt-ink);
+  border-radius: 14px;
+  background: var(--zt-panel);
+  box-shadow: 0 6px 0 var(--zt-ink);
+}
+
+/* nomor langkah: lencana bulat oranye menempel di sudut kiri atas */
+.guide-num {
+  position: absolute;
+  top: -16px;
+  left: -12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--zt-ink);
+  border-radius: 50%;
+  background: var(--zt-primary);
+  box-shadow: inset 0 -4px 0 var(--zt-primary-band), 0 3px 0 var(--zt-ink);
+  font: 400 22px / 1 var(--zt-font-title);
+  color: #fff;
+  -webkit-text-stroke: 4px var(--zt-ink);
+  paint-order: stroke fill;
+}
+
+/* bingkai tangkapan layar: latar krem tua bertitik, gambar utuh di tengah (tidak dipotong) */
+.guide-shot {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: clamp(10px, 1vw, 14px);
+  border-bottom: 3px solid var(--zt-ink);
+  border-radius: 11px 11px 0 0;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(27 34 51 / 0.1) 1px, transparent 0) 0 0 / 12px 12px,
+    var(--zt-panel-d);
+  overflow: hidden;
+}
+
+/* isi penuh bingkai tapi tetap utuh (contain); bayangan mengikuti bentuk gambar */
+.guide-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 0 rgb(27 34 51 / 0.25));
+}
+
+/* langkah tanpa tangkapan layar (Get MetaMask): tombol tautan chunky hijau */
+.guide-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0.8em 1.4em 0.7em;
+  border: 3px solid var(--zt-ink);
+  border-radius: 10px;
+  background: var(--zt-secondary);
+  box-shadow: inset 0 -0.26em 0 #2ea548, 0 5px 0 var(--zt-ink);
+  font: 400 clamp(18px, 1.4vw, 24px) / 1 var(--zt-font-title);
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-decoration: none;
+  -webkit-text-stroke: 4px var(--zt-ink);
+  paint-order: stroke fill;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.guide-link span {
+  font: 700 13px / 1 var(--zt-font-ui);
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.guide-link:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 -0.26em 0 #2ea548, 0 7px 0 var(--zt-ink);
+}
+
+.guide-link:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 -0.26em 0 #2ea548, 0 1px 0 var(--zt-ink);
+}
+
+.guide-body {
+  padding: 16px 18px 20px;
+}
+
+.guide-body h3 {
+  margin: 0 0 6px;
+  font: 400 clamp(18px, 1.4vw, 23px) / 1.1 var(--zt-font-title);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.guide-body p {
+  margin: 0;
+  font: 500 clamp(14px, 1vw, 16px) / 1.45 var(--zt-font-ui);
+  color: rgb(27 34 51 / 0.82);
+}
+
+.guide-body kbd {
+  display: inline-block;
+  padding: 0 6px;
+  border: 2px solid var(--zt-ink);
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 2px 0 var(--zt-ink);
+  font: 700 0.85em / 1.4 var(--zt-font-ui);
+}
+
+@media (max-width: 1100px) {
+  .guide-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 720px;
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .guide {
+    min-height: 0;
+    padding-top: clamp(104px, 15vh, 140px);
+  }
+  .guide-steps {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+/* ---------------------------------------------------------------- Big footer (penutup + footer) */
+/* atas: adegan diorama courtyard (render game) + sinar berputar di belakang judul + barisan hewan interaktif;
+   bawah: panel navy (logo, link, jaringan, sosial) */
+.big-footer {
+  position: relative;
+  color: var(--zt-ink);
+  overflow: hidden;
+}
+
+/* langit: putih (sambungan dari sky-zone) → biru langit render; diorama menempel di dasar adegan */
+.footer-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: min(100svh, 980px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #ffffff 0%, #c9ebff 22%, #92d6ff 48%, #85d2ff 100%);
+}
+
+.footer-bg {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.footer-bg img {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 40vw, 760px);
+  object-fit: cover;
+  object-position: center bottom;
+  /* tepi atas render melebur ke gradasi langit */
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+}
+
+/* sinar matahari ala latar kartu game, berputar pelan di belakang judul */
+.footer-rays {
+  position: absolute;
+  left: 50%;
+  top: clamp(40px, 9vh, 110px);
+  z-index: -2; /* di belakang diorama */
+  width: min(1100px, 150vw);
+  aspect-ratio: 1;
+  translate: -50% -40%;
+  background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / 0.5) 0deg 9deg, transparent 9deg 22.5deg);
+  mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.5) 26%, transparent 50%);
+  animation: rays-spin 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rays-spin {
+  to { rotate: 360deg; }
+}
+
+.footer-cta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2.2vh, 22px);
+  padding: clamp(96px, 14vh, 150px) 24px 24px;
+  text-align: center;
+}
+
+.footer-title {
+  font-size: clamp(40px, 5.4vw, 88px);
+}
+
+.footer-lead {
+  color: var(--zt-ink);
+}
+
+.footer-cta .zt-play {
+  margin-top: clamp(6px, 1.2vh, 14px);
+}
+
+.footer-hint {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(255 244 220 / 0.85);
+  font: 600 13px / 1.3 var(--zt-font-ui);
+  color: rgb(27 34 51 / 0.75);
+}
+
+/* barisan hewan berdiri di plaza diorama; melompat bergantian, bisa diklik */
+.footer-parade {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0px, 1.2vw, 20px);
+  padding: 0 16px clamp(18px, 3vw, 44px);
+}
+
+.parade-animal {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: parade-hop 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.34s);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.parade-animal img {
+  display: block;
+  width: clamp(76px, 9vw, 156px);
+  height: auto;
+  filter: drop-shadow(0 8px 0 rgb(27 34 51 / 0.22));
+  transition: transform 0.15s ease;
+}
+
+.parade-animal:hover img {
+  transform: scale(1.08);
+}
+
+.parade-animal:focus-visible {
+  outline: 3px solid var(--zt-ink);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.parade-animal.is-hop img {
+  animation: parade-jump 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.parade-animal.is-munch img {
+  animation: parade-munch 0.5s ease-in-out 2;
+}
+
+@keyframes parade-hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  72% { transform: translateY(-12%); }
+  84% { transform: translateY(0) scale(1.04, 0.96); }
+}
+
+@keyframes parade-jump {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-38%) scale(0.95, 1.08) rotate(-6deg); }
+  65% { transform: translateY(0) scale(1.1, 0.88); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes parade-munch {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1, 0.9) rotate(4deg); }
+}
+
+/* gelembung nama + rarity (warna rarity seperti kartu Animals) */
+.parade-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 12px 6px;
+  border: 3px solid var(--zt-ink);
+  border-radius: 10px;
+  background: var(--zt-panel);
+  box-shadow: 0 4px 0 var(--zt-ink);
+  white-space: nowrap;
+  font: 400 clamp(13px, 1vw, 17px) / 1 var(--zt-font-title);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--zt-ink);
+  animation: bubble-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.parade-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -1px;
+  border: 8px solid transparent;
+  border-top-color: var(--zt-ink);
+}
+
+.parade-bubble small {
+  font: 700 11px / 1 var(--zt-font-ui);
+  letter-spacing: 0.04em;
+  color: #6b7686;
+}
+
+.parade-bubble[data-rarity="Rare"] small { color: #2f8cff; }
+.parade-bubble[data-rarity="Epic"] small { color: #a24bff; }
+.parade-bubble[data-rarity="Legendary"] small { color: #e0a400; }
+.parade-bubble[data-rarity="Mythic"] small { color: #0fb89a; }
+
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* confetti voxel tombol Play Now */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.confetti-layer i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid var(--zt-ink);
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .parade-animal:nth-child(n + 6) {
+    display: none;
+  }
+  .footer-scene {
+    min-height: 0;
+  }
+  /* HP: diorama di bawah tombol (pohon tidak menimpa teks) */
+  .footer-cta {
+    padding-bottom: 150px;
+  }
+  .footer-bg img {
+    height: 340px;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-rays,
+  .parade-animal,
+  .parade-animal img,
+  .parade-bubble {
+    animation: none !important;
+  }
+}
+
+/* dasar: pita rumput voxel berundak, lalu panel navy */
+.footer-base {
+  position: relative;
+  border-top: 4px solid var(--zt-ink);
+  background: var(--zt-ink);
+  color: #fff;
+}
+
+.footer-base::before {
+  content: "";
+  display: block;
+  height: clamp(22px, 2.4vw, 34px);
+  background: linear-gradient(90deg, #3ccb5a 0 50%, #34b950 50% 100%) 0 0 / 48px 100%;
+  border-bottom: 4px solid #1f7a35;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vh, 64px) 24px clamp(28px, 4vh, 40px);
+}
+
+.footer-brand img {
+  width: 104px;
+  height: auto;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  margin: 14px 0 0;
+  font: 500 15px / 1.5 var(--zt-font-ui);
+  color: rgb(255 255 255 / 0.75);
+}
+
+.footer-col h3 {
+  margin: 0 0 14px;
+  font: 400 18px / 1 var(--zt-font-title);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--zt-legendary);
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col a,
+.footer-note {
+  font: 600 15px / 1.3 var(--zt-font-ui);
+  color: rgb(255 255 255 / 0.86);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--zt-primary);
+}
+
+.footer-col .footer-note {
+  color: var(--zt-mythic);
+}
+
+.footer-col code {
+  font: 600 12px / 1 ui-monospace, monospace;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.footer-col .footer-socials {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid rgb(255 255 255 / 0.85);
+  border-radius: 999px;
+  font: 700 14px / 1 var(--zt-font-ui);
+  color: #fff;
+}
+
+.footer-social.is-soon {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.footer-social small {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--zt-legendary);
+}
+
+.footer-copy {
+  margin: 0;
+  padding: 18px 24px 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  text-align: center;
+  font: 500 13px / 1.4 var(--zt-font-ui);
+  color: rgb(255 255 255 / 0.55);
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-link {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Mint: langkah ringkas + kartu NFT besar */
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(28px, 4vw, 72px);
+  width: 100%;
+  max-width: 1180px;
+}
+
+/* langkah jadi baris: gambar kiri, teks kanan */
+.guide-steps.is-rows {
+  grid-template-columns: 1fr;
+  max-width: none;
+  gap: clamp(10px, 1.6vh, 18px);
+}
+
+/* Mint: section dengan kartu besar sedikit lebih rapat supaya tetap 1 layar */
+.guide:has(.guide-layout) {
+  gap: clamp(20px, 3.2vh, 40px);
+}
+
+.guide-steps.is-rows .guide-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.guide-steps.is-rows .guide-shot {
+  flex: 0 0 clamp(128px, 12vw, 184px);
+  aspect-ratio: 16 / 9;
+  border-bottom: 0;
+  border-right: 3px solid var(--zt-ink);
+  border-radius: 11px 0 0 11px;
+  padding: 8px;
+}
+
+.guide-steps.is-rows .guide-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 16px;
+}
+
+.guide-steps.is-rows .guide-body h3 {
+  font-size: clamp(16px, 1.25vw, 21px);
+}
+
+.guide-steps.is-rows .guide-body p {
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.35;
+}
+
+.guide-steps.is-rows .guide-num {
+  top: -12px;
+  left: -12px;
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+}
+
+/* kartu NFT: miring, kilau hologram mengikuti kursor */
+.nft-showcase {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  perspective: 1200px;
+}
+
+.nft-card {
+  --rx: 4deg;
+  --ry: -10deg;
+  --gx: 30%;
+  --gy: 20%;
+  position: relative;
+  width: min(28vw, calc((100svh - 360px) * 750 / 1050), 380px);
+  aspect-ratio: 750 / 1050;
+  border-radius: 4.5% / 3.2%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(3deg);
+  transition: transform 0.25s ease-out;
+  box-shadow: 0 12px 0 rgb(27 34 51 / 0.85), 0 30px 50px rgb(27 34 51 / 0.3);
+  animation: nft-float 5s ease-in-out infinite;
+}
+
+.nft-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.nft-holo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.55), transparent 42%),
+    linear-gradient(115deg, transparent 20%, rgb(255 61 127 / 0.22) 36%, rgb(255 225 74 / 0.22) 46%, rgb(60 203 90 / 0.2) 56%, rgb(47 140 255 / 0.22) 66%, transparent 80%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: 0 0, var(--gx) var(--gy);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: nft-shine 6s ease-in-out infinite;
+}
+
+.nft-showcase figcaption {
+  font: 400 clamp(14px, 1.1vw, 18px) / 1 var(--zt-font-title);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--zt-ink);
+}
+
+@keyframes nft-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes nft-shine {
+  0%, 100% { background-position: 0 0, 0% 0%; }
+  50% { background-position: 0 0, 100% 100%; }
+}
+
+@media (max-width: 1100px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .nft-showcase {
+    order: -1;
+  }
+  .nft-card {
+    width: min(64vw, 300px);
+  }
+  .guide-steps.is-rows {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 520px) {
+  .guide-steps.is-rows .guide-card {
+    flex-direction: column;
+  }
+  .guide-steps.is-rows .guide-shot {
+    flex-basis: auto;
+    border-right: 0;
+    border-bottom: 3px solid var(--zt-ink);
+    border-radius: 11px 11px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nft-card,
+  .nft-holo {
+    animation: none;
+    transition: none;
+  }
+}
