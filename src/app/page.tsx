@@ -1,33 +1,32 @@
-import { MotionConfig } from "motion/react";
-import ClickSpark from "@/components/reactbits/ClickSpark";
-import Navbar from "@/components/sections/Navbar";
-import HeroSection from "@/components/sections/HeroSection";
-import PitchSections from "@/components/sections/PitchSections";
-import EconomyAndRoadmap from "@/components/sections/EconomyAndRoadmap";
+import Navbar from "@/components/v2/Navbar";
+import Hero from "@/components/v2/Hero";
+import GameplayOverview from "@/components/v2/GameplayOverview";
+import AnimalsBiomes from "@/components/v2/AnimalsBiomes";
+import SkyDecor from "@/components/v2/SkyDecor";
+import MotionLayer from "@/components/v2/MotionLayer";
+import { ConnectGuide, MintGuide } from "@/components/v2/Guides";
+import BigFooter from "@/components/v2/BigFooter";
 
+// Landing page v3 (art direction "Sunny Voxel Diorama"): navbar island + 5 section + big footer.
+// Section: Hero → Gameplay overview video → Animals & Biome → Connect Wallet → Mint NFT → big footer.
 export default function Home() {
   return (
-    <MotionConfig reducedMotion="user">
-      <ClickSpark
-        sparkColor={["#16A34A", "#22C55E", "#0B0F0D", "#4ADE80"]}
-        shape="star"
-        sparkCount={10}
-        sparkSize={14}
-        sparkRadius={34}
-        duration={500}
-        glow={0.35}
-        ring={true}
-        className="min-h-screen"
-      >
-        <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F4F7F5] text-[#0B0F0D]">
-          <Navbar />
-          <main className="flex-1">
-            <HeroSection />
-            <PitchSections />
-            <EconomyAndRoadmap />
-          </main>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        {/* zona langit: gradasi biru muda + tepi tanah voxel di atas + awan & makanan voxel melayang */}
+        <div className="sky-zone">
+          <div className="ground-edge" aria-hidden="true" />
+          <SkyDecor />
+          <GameplayOverview />
+          <AnimalsBiomes />
+          <ConnectGuide />
+          <MintGuide />
         </div>
-      </ClickSpark>
-    </MotionConfig>
+      </main>
+      <BigFooter />
+      <MotionLayer />
+    </>
   );
 }
